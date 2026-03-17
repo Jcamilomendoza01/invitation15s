@@ -8,18 +8,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Montserrat:wght@300;400;500;600&display=swap"
         rel="stylesheet">
     <style>
         :root {
             --ice-blue: #a8d4e6;
             --ice-blue-dark: #7eb8d4;
-            --snow-white: #f8fbff;
+            --snow-white: #f0f5fa;
             --silver: #c0d6df;
             --silver-dark: #9ca8b4;
-            --frost: #e8f4f8;
-            --deep-blue: #2c5282;
+            --frost: #e0eef5;
+            --deep-blue: #1a3a5c;
             --sparkle: rgba(255, 255, 255, 0.9);
+            --heading-font: 'Playfair Display', serif;
+            --body-font: 'Montserrat', sans-serif;
         }
 
         * {
@@ -33,9 +35,9 @@
         }
 
         body {
-            font-family: 'Montserrat', sans-serif;
+            font-family: var(--body-font);
             color: var(--deep-blue);
-            background: #3d6a8a;
+            background: #1a3a5c;
             overflow-x: hidden;
         }
 
@@ -100,21 +102,20 @@
         }
 
         .section-title {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: var(--heading-font);
             font-size: clamp(2.5rem, 5vw, 3.5rem);
-            font-weight: 600;
+            font-weight: 700;
             color: var(--snow-white);
             text-align: center;
             margin-bottom: 1.25rem;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
         }
 
-        /* Hero Section */
         #hero {
             min-height: 100vh;
             background:
-                linear-gradient(180deg, rgba(26, 58, 82, 0.35) 0%, rgba(45, 90, 123, 0.75) 50%, #2d5a7b 100%),
+                linear-gradient(180deg, rgba(15, 30, 50, 0.4) 0%, rgba(25, 55, 85, 0.7) 50%, #1a3a5c 100%),
                 url('images/imagen 2.jpg') center/cover no-repeat;
             position: relative;
         }
@@ -138,86 +139,43 @@
         }
 
         .photo-frame {
-            width: 220px;
-            height: 280px;
+            width: 260px;
+            height: 340px;
             margin: 0 auto 2rem;
-            padding: 12px;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(192, 214, 223, 0.5) 100%);
-            border-radius: 8px;
-            box-shadow:
-                0 0 30px rgba(255, 255, 255, 0.4),
-                inset 0 0 30px rgba(255, 255, 255, 0.2),
-                0 10px 40px rgba(0, 0, 0, 0.2);
-            border: 2px solid rgba(255, 255, 255, 0.6);
-            animation: float 4s ease-in-out infinite;
             position: relative;
+            animation: float 4s ease-in-out infinite;
         }
 
-        .photo-frame::before,
-        .photo-frame::after {
-            content: '❄';
+        /* La foto va detrás del marco */
+        .photo-frame img {
             position: absolute;
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 1.2rem;
-            text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+            top: 18%;
+            left: 21%;
+            width: 58%;
+            height: 64%;
+            object-fit: cover;
+            border-radius: 6px;
+            z-index: 1;
         }
 
-        .photo-frame::before {
-            top: -8px;
-            left: -8px;
-        }
-
+        /* La imagen del marco se superpone encima */
         .photo-frame::after {
-            bottom: -8px;
-            right: -8px;
-        }
-
-        .snow-deco {
+            content: '';
             position: absolute;
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 1rem;
-            text-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
-        }
-
-        .snow-deco-1 {
-            top: -5px;
-            right: 15%;
-            font-size: 0.9rem;
-        }
-
-        .snow-deco-2 {
-            bottom: 10%;
-            left: -5px;
-        }
-
-        .snow-deco-3 {
-            top: 30%;
-            right: -8px;
-            font-size: 0.85rem;
+            inset: 0;
+            background: url('images/MarcoFoto-Photoroom.png') center/contain no-repeat;
+            z-index: 2;
+            pointer-events: none;
+            filter: drop-shadow(0 0 15px rgba(168, 212, 230, 0.5));
         }
 
         @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-
-        .photo-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 4px;
-            display: block;
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
         }
 
         .hero-title {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: var(--heading-font);
             font-size: clamp(1.2rem, 2.5vw, 1.5rem);
             color: var(--silver);
             letter-spacing: 0.3em;
@@ -226,13 +184,13 @@
         }
 
         .hero-name {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: var(--heading-font);
             font-size: clamp(3rem, 8vw, 5rem);
             font-weight: 700;
             color: var(--snow-white);
-            letter-spacing: 0.15em;
+            letter-spacing: 0.1em;
             margin-bottom: 1rem;
-            text-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 0 0 40px rgba(168, 212, 230, 0.4);
+            text-shadow: 0 0 25px rgba(255, 255, 255, 0.5), 0 0 50px rgba(168, 212, 230, 0.3);
         }
 
         .hero-name span {
@@ -283,7 +241,7 @@
         }
 
         .countdown-number {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: var(--heading-font);
             font-size: 2.5rem;
             font-weight: 700;
             color: var(--snow-white);
@@ -338,9 +296,8 @@
             fill: var(--deep-blue);
         }
 
-        /* Event Details */
         #event-details {
-            background: linear-gradient(180deg, #2d5a7b 0%, #356080 50%, #3d6a8a 100%);
+            background: linear-gradient(180deg, #1a3a5c 0%, #1f4468 50%, #254e75 100%);
         }
 
         .details-grid {
@@ -380,7 +337,7 @@
         }
 
         .detail-card h3 {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: var(--heading-font);
             font-size: 1.2rem;
             color: var(--silver);
             margin-bottom: 0.5rem;
@@ -393,9 +350,8 @@
             font-size: 1rem;
         }
 
-        /* Gallery */
         #gallery {
-            background: linear-gradient(180deg, #3d6a8a 0%, #437390 50%, #4a7c9a 100%);
+            background: linear-gradient(180deg, #254e75 0%, #2b587f 50%, #306288 100%);
         }
 
         .gallery-grid {
@@ -449,9 +405,8 @@
             transform: scale(1.05);
         }
 
-        /* Story */
         #story {
-            background: linear-gradient(180deg, #4a7c9a 0%, #5285a0 50%, #5a8aa8 100%);
+            background: linear-gradient(180deg, #306288 0%, #366c92 50%, #3c769c 100%);
         }
 
         .story-content {
@@ -467,15 +422,14 @@
         }
 
         .story-content .signature {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: var(--heading-font);
             font-size: 1.5rem;
             color: var(--snow-white);
             margin-top: 2rem;
         }
 
-        /* Dress Code */
         #dress-code {
-            background: linear-gradient(180deg, #5a8aa8 0%, #6192af 50%, #6a9ab8 100%);
+            background: linear-gradient(180deg, #3c769c 0%, #4280a5 50%, #488aaf 100%);
         }
 
         .dress-code-content {
@@ -506,9 +460,8 @@
             border: 1px solid rgba(255, 255, 255, 0.3);
         }
 
-        /* Schedule */
         #schedule {
-            background: linear-gradient(180deg, #6a9ab8 0%, #72a2c0 50%, #7aaac8 100%);
+            background: linear-gradient(180deg, #488aaf 0%, #4e94b9 50%, #549ec3 100%);
         }
 
         .schedule-timeline {
@@ -525,7 +478,7 @@
 
         .schedule-time {
             flex-shrink: 0;
-            font-family: 'Cormorant Garamond', serif;
+            font-family: var(--heading-font);
             font-size: 1.3rem;
             font-weight: 600;
             color: var(--snow-white);
@@ -542,9 +495,8 @@
             color: var(--snow-white);
         }
 
-        /* Map */
         #map-section {
-            background: linear-gradient(180deg, #7aaac8 0%, #82b0cc 50%, #8ab8d0 100%);
+            background: linear-gradient(180deg, #549ec3 0%, #5aa8cd 50%, #60b2d7 100%);
             padding: 2.5rem 1rem;
         }
 
@@ -564,9 +516,8 @@
             border: none;
         }
 
-        /* RSVP Form */
         #rsvp {
-            background: linear-gradient(180deg, #8ab8d0 0%, #92c0d8 50%, #9ac8e0 100%);
+            background: linear-gradient(180deg, #60b2d7 0%, #68bade 50%, #70c2e5 100%);
         }
 
         .rsvp-form {
@@ -632,9 +583,8 @@
             box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
         }
 
-        /* Farewell */
         #farewell {
-            background: linear-gradient(180deg, #5a8aa8 0%, #3d6a8a 50%, #2d5a7b 100%);
+            background: linear-gradient(180deg, #3c769c 0%, #254e75 50%, #1a3a5c 100%);
             min-height: auto;
             padding: 3rem 1.5rem;
         }
@@ -644,7 +594,7 @@
         }
 
         .farewell-content h2 {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: var(--heading-font);
             font-size: clamp(2rem, 4vw, 3rem);
             color: var(--snow-white);
             margin-bottom: 1rem;
@@ -666,8 +616,8 @@
             }
 
             .photo-frame {
-                width: 180px;
-                height: 230px;
+                width: 220px;
+                height: 290px;
             }
 
             .countdown-item {
@@ -708,10 +658,7 @@
         <!-- 1. Hero -->
         <section id="hero" class="section">
             <div class="hero-content">
-                <div class="photo-frame">
-                    <span class="snow-deco snow-deco-1">❅</span>
-                    <span class="snow-deco snow-deco-2">❆</span>
-                    <span class="snow-deco snow-deco-3">✻</span>
+            <div class="photo-frame">
                     <img src="images/photo 1.png" alt="Quinceañera">
                 </div>
                 <p class="hero-title">Mis 15 Años</p>
