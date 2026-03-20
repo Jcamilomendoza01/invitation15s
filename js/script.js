@@ -73,11 +73,44 @@ window.addEventListener('load', () => {
 });
 
 // Formulario RSVP
-document.getElementById('rsvpForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    alert('¡Gracias por confirmar tu asistencia! Te esperamos en este día especial.');
-    e.target.reset();
-});
+const rsvpForm = document.getElementById('rsvpForm');
+const scriptURL = 'https://script.google.com/macros/s/AKfycbwotjbEEA7U_5gaJZ4HeXVNFdXova7cJCzYfEUvHb6PnTpMYAE_Bt79XsRvmANL6ji-zw/exec';
+
+if (rsvpForm) {
+    rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        
+        // Estado de carga
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando...';
+
+        const formData = new FormData(rsvpForm);
+        
+        // Usamos mode: 'no-cors' para evitar problemas de redirección con Google Apps Script.
+        // Importante: con no-cors no podemos leer la respuesta del servidor, pero los datos llegarán a la hoja.
+        fetch(scriptURL, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: formData
+        })
+        .then(() => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+            
+            alert('¡Gracias por confirmar tu asistencia! Te esperamos en este día especial.');
+            rsvpForm.reset();
+        })
+        .catch(error => {
+            console.error('Error!', error.message);
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+            alert('Hubo un problema al conectar con el servidor. Sin embargo, si viste el botón de "Enviando", es probable que tu respuesta se haya guardado.');
+        });
+    });
+}
 
 // Smooth scroll para enlaces internos
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
